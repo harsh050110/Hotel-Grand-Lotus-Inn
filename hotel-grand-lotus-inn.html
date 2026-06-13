@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Grand Lotus Inn — Jaipur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #F8F3EC;
+  --warm-white: #FDFAF6;
+  --dark: #18140E;
+  --charcoal: #2C2820;
+  --gold: #C49A3C;
+  --gold-light: #E0BC72;
+  --gold-pale: #F5EDD8;
+  --gold-dim: rgba(196,154,60,0.15);
+  --muted: #7A7060;
+  --border: rgba(196,154,60,0.22);
+  --border-light: rgba(196,154,60,0.1);
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+  --radius: 2px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--warm-white);
+  color: var(--charcoal);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--dark);
+  color: rgba(255,255,255,0.5);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 52px;
+  border-bottom: 1px solid rgba(196,154,60,0.12);
+}
+.topbar a { color: var(--gold-light); text-decoration: none; transition: color 0.2s; }
+.topbar a:hover { color: #fff; }
+.topbar-right { display: flex; gap: 28px; }
+.topbar-divider { color: rgba(255,255,255,0.15); }
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(253,250,246,0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 52px;
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 4px 32px rgba(26,22,16,0.08); }
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--dark);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-logo-lotus {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-logo span { color: var(--gold); font-style: italic; }
+.nav-links {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+  padding: 24px 14px;
+  display: block;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 14px;
+  right: 14px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-book {
+  background: var(--gold) !important;
+  color: #fff !important;
+  padding: 10px 22px !important;
+  margin-left: 8px;
+  border-radius: var(--radius);
+  letter-spacing: 0.12em;
+  transition: background 0.2s, transform 0.15s !important;
+}
+.nav-book::after { display: none !important; }
+.nav-book:hover { background: var(--dark) !important; color: #fff !important; transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 680px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-slides { position: absolute; inset: 0; }
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  transform: scale(1.03);
+}
+.hero-slide.active {
+  opacity: 1;
+  animation: heroZoom 8s ease forwards;
+}
+@keyframes heroZoom {
+  from { transform: scale(1.03); }
+  to { transform: scale(1); }
+}
+.hero-slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(24,20,14,0.25) 0%,
+    rgba(24,20,14,0.5) 50%,
+    rgba(24,20,14,0.78) 100%
+  );
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+  max-width: 880px;
+  padding: 0 32px;
+  animation: heroFadeUp 1.2s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--gold-light);
+  opacity: 0.5;
+}
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(52px, 8.5vw, 96px);
+  font-weight: 400;
+  line-height: 1.02;
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+.hero-title em { font-style: italic; color: var(--gold-light); }
+.hero-subtitle {
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 48px;
+  font-weight: 300;
+  text-transform: uppercase;
+}
+.hero-actions { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--gold);
+  color: #fff;
+  text-decoration: none;
+  padding: 16px 42px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-family: var(--sans);
+  font-weight: 500;
+  transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+  display: inline-block;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 20px rgba(196,154,60,0.35);
+}
+.btn-primary:hover { background: var(--dark); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(24,20,14,0.3); }
+.btn-ghost {
+  color: rgba(255,255,255,0.88);
+  text-decoration: none;
+  padding: 15px 38px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.3);
+  transition: all 0.25s;
+  display: inline-block;
+  border-radius: var(--radius);
+}
+.btn-ghost:hover { border-color: var(--gold-light); color: var(--gold-light); background: rgba(196,154,60,0.07); }
+
+/* Hero indicators */
+.hero-indicators {
+  position: absolute;
+  bottom: 40px;
+  right: 52px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hero-indicator {
+  width: 2px;
+  height: 24px;
+  background: rgba(255,255,255,0.25);
+  cursor: pointer;
+  transition: background 0.2s, height 0.2s;
+  border-radius: 1px;
+}
+.hero-indicator.active { background: var(--gold-light); height: 40px; }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 52px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255,255,255,0.45);
+  font-size: 9.5px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.hero-scroll:hover { color: var(--gold-light); }
+.hero-scroll-line {
+  width: 48px;
+  height: 1px;
+  background: rgba(255,255,255,0.25);
+  position: relative;
+  overflow: hidden;
+}
+.hero-scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--gold-light);
+  animation: scrollLine 2.2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* ── BOOKING STRIP ── */
+.booking-strip {
+  background: var(--dark);
+  padding: 0 52px;
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid rgba(196,154,60,0.2);
+}
+.booking-field {
+  flex: 1;
+  padding: 28px 28px;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+.booking-field:first-child { padding-left: 0; }
+.booking-field label {
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+.booking-field input, .booking-field select {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 400;
+  outline: none;
+  width: 100%;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+}
+.booking-field select option { color: var(--dark); background: #fff; }
+.booking-field input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.6); cursor: pointer; }
+.booking-submit {
+  padding-left: 28px;
+  display: flex;
+  align-items: center;
+}
+.booking-submit button {
+  background: var(--gold);
+  color: #fff;
+  border: none;
+  padding: 16px 36px;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  white-space: nowrap;
+  font-weight: 500;
+  border-radius: var(--radius);
+}
+.booking-submit button:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* ── SECTION BASE ── */
+.section { padding: 110px 52px; }
+.section-label {
+  font-size: 9.5px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--dark);
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.divider-gold {
+  width: 48px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 28px 0;
+}
+.section-body {
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--muted);
+  max-width: 540px;
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: var(--gold-pale);
+  padding: 40px 52px;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.stat-item {
+  flex: 1;
+  max-width: 220px;
+  text-align: center;
+  padding: 0 32px;
+  border-right: 1px solid var(--border);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--serif);
+  font-size: 42px;
+  font-weight: 400;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.about-images {
+  position: relative;
+  height: 620px;
+}
+.about-img-main {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 76%;
+  height: 86%;
+  object-fit: cover;
+  box-shadow: 0 20px 60px rgba(26,22,16,0.18);
+}
+.about-img-accent {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 50%;
+  height: 50%;
+  object-fit: cover;
+  border: 10px solid var(--warm-white);
+  box-shadow: 0 12px 40px rgba(26,22,16,0.14);
+}
+.about-badge {
+  position: absolute;
+  top: 36px;
+  right: 0;
+  background: var(--gold);
+  color: #fff;
+  text-align: center;
+  padding: 26px 22px;
+  width: 116px;
+  box-shadow: 0 8px 32px rgba(196,154,60,0.4);
+}
+.about-badge-num {
+  font-family: var(--serif);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1;
+}
+.about-badge-text {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: 8px;
+  opacity: 0.9;
+  line-height: 1.5;
+}
+.about-cert {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 36px;
+  padding: 16px 24px;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  border-radius: var(--radius);
+}
+.cert-icon { font-size: 22px; }
+.cert-text { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; line-height: 1.5; }
+.cert-text strong { display: block; color: var(--dark); font-weight: 500; }
+
+/* ── ROOMS ── */
+.rooms-section { background: var(--cream); }
+.rooms-header {
+  max-width: 1200px;
+  margin: 0 auto 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.room-card { position: relative; overflow: hidden; cursor: pointer; border-radius: var(--radius); }
+.room-card-img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.room-card:hover .room-card-img { transform: scale(1.08); }
+.room-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(24,20,14,0.9) 0%, rgba(24,20,14,0.15) 55%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px 24px;
+  color: #fff;
+  transition: background 0.4s;
+}
+.room-card:hover .room-card-overlay { background: linear-gradient(to top, rgba(24,20,14,0.96) 0%, rgba(24,20,14,0.4) 65%, rgba(196,154,60,0.08) 100%); }
+.room-tag {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.room-name {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.room-price {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.08em;
+}
+.room-price strong {
+  color: var(--gold-light);
+  font-weight: 400;
+  font-size: 20px;
+  font-family: var(--serif);
+}
+.room-book {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(224,188,114,0.4);
+  padding-bottom: 2px;
+  transform: translateY(12px);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+.room-card:hover .room-book { transform: translateY(0); opacity: 1; }
+
+/* ── EXPERIENCE / FACILITIES ── */
+.experience-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 90px;
+  align-items: start;
+}
+.amenities-list { display: flex; flex-direction: column; gap: 0; }
+.amenity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border-light);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.amenity-item:hover { padding-left: 6px; }
+.amenity-item:hover .amenity-icon { background: var(--gold); color: #fff; border-color: var(--gold); }
+.amenity-icon {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+  transition: all 0.2s;
+  color: var(--gold);
+  border-radius: var(--radius);
+}
+.amenity-name {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+.amenity-desc { font-size: 13px; color: var(--muted); line-height: 1.75; }
+.experience-visual { position: relative; }
+.exp-main-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); }
+.exp-sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 3px; }
+.exp-sub-img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: var(--radius); }
+.exp-quote {
+  background: var(--dark);
+  padding: 40px 44px;
+  margin-top: 3px;
+  color: #fff;
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+}
+.exp-quote::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  left: 24px;
+  font-family: var(--serif);
+  font-size: 120px;
+  color: var(--gold);
+  opacity: 0.12;
+  line-height: 1;
+}
+.exp-quote blockquote {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 16px;
+  position: relative;
+}
+.exp-quote cite { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-style: normal; }
+
+/* ── DINING ── */
+.dining-section { background: var(--dark); padding: 110px 52px; }
+.dining-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
+.dining-text .section-label { color: var(--gold-light); }
+.dining-text .section-title { color: #fff; }
+.dining-text .section-title em { color: var(--gold-light); }
+.dining-text .section-body { color: rgba(255,255,255,0.5); max-width: none; }
+.dining-hours {
+  margin-top: 40px;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 28px 32px;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.03);
+}
+.dining-hours-title { font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; font-weight: 500; }
+.dining-hour-row { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13.5px; color: rgba(255,255,255,0.55); }
+.dining-hour-row:last-child { border: none; }
+.dining-hour-row span:last-child { color: var(--gold-light); font-family: var(--serif); font-size: 16px; }
+.dining-img-stack { position: relative; }
+.dining-img-main { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius); box-shadow: 0 24px 64px rgba(0,0,0,0.4); }
+.dining-tag {
+  position: absolute;
+  top: -22px;
+  right: -22px;
+  background: var(--gold);
+  width: 108px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  border-radius: 50%;
+  box-shadow: 0 8px 28px rgba(196,154,60,0.45);
+}
+.dining-tag-main { font-family: var(--serif); font-size: 15px; font-style: italic; color: #fff; }
+.dining-tag-sub { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.82); margin-top: 4px; }
+
+/* ── GALLERY ── */
+.gallery-section { padding: 110px 52px; }
+.gallery-header { max-width: 1260px; margin: 0 auto 56px; display: flex; justify-content: space-between; align-items: flex-end; }
+
+/* Main mosaic grid */
+.gallery-grid {
+  max-width: 1260px;
+  margin: 0 auto 4px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 260px 260px;
+  gap: 4px;
+}
+.g1 { grid-column: 1/5; grid-row: 1/3; }
+.g2 { grid-column: 5/8; grid-row: 1/2; }
+.g3 { grid-column: 8/13; grid-row: 1/2; }
+.g4 { grid-column: 5/9; grid-row: 2/3; }
+.g5 { grid-column: 9/13; grid-row: 2/3; }
+
+/* Second mosaic row */
+.gallery-grid2 {
+  max-width: 1260px;
+  margin: 0 auto 4px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 240px;
+  gap: 4px;
+}
+.g6 { grid-column: 1/4; }
+.g7 { grid-column: 4/7; }
+.g8 { grid-column: 7/10; }
+.g9 { grid-column: 10/13; }
+
+/* Third row */
+.gallery-grid3 {
+  max-width: 1260px;
+  margin: 0 auto 4px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 280px;
+  gap: 4px;
+}
+.g10, .g11, .g12 { }
+
+/* Fourth row */
+.gallery-grid4 {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 240px;
+  gap: 4px;
+}
+.g13 { grid-column: 1/5; }
+.g14 { grid-column: 5/9; }
+.g15 { grid-column: 9/13; }
+
+.gallery-cell { overflow: hidden; border-radius: var(--radius); position: relative; }
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.3s;
+  cursor: pointer;
+}
+.gallery-cell:hover .gallery-img { transform: scale(1.07); filter: brightness(0.88); }
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(24,20,14,0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+.gallery-cell:hover .gallery-overlay { background: rgba(24,20,14,0.22); }
+.gallery-zoom {
+  color: #fff;
+  font-size: 24px;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: all 0.3s;
+}
+.gallery-cell:hover .gallery-zoom { opacity: 1; transform: scale(1); }
+
+/* gallery view-more */
+.gallery-more {
+  max-width: 1260px;
+  margin: 24px auto 0;
+  text-align: center;
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials-section { background: var(--cream); padding: 110px 52px; }
+.testimonials-inner { max-width: 860px; margin: 0 auto; text-align: center; }
+.testimonials-slider { position: relative; min-height: 220px; }
+.testimonial-slide { display: none; animation: fadeSlide 0.55s cubic-bezier(0.22,1,0.36,1) both; }
+.testimonial-slide.active { display: block; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.testimonial-quote-icon { color: var(--gold); font-family: var(--serif); font-size: 72px; line-height: 0.5; margin-bottom: 28px; opacity: 0.35; }
+.testimonial-stars { color: var(--gold); font-size: 15px; letter-spacing: 5px; margin-bottom: 26px; }
+.testimonial-text {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.8vw, 27px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--dark);
+  margin-bottom: 32px;
+}
+.testimonial-author { font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+.testimonial-dots { display: flex; gap: 10px; justify-content: center; margin-top: 40px; }
+.testimonial-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid var(--gold);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.testimonial-dot.active { background: var(--gold); transform: scale(1.2); }
+
+/* ── LOCATION ── */
+.location-section { padding: 110px 52px; }
+.location-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
+.location-map {
+  background: var(--cream);
+  aspect-ratio: 4/3;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 48px rgba(26,22,16,0.1);
+}
+.location-map iframe { width: 100%; height: 100%; border: none; }
+.location-details { display: flex; flex-direction: column; gap: 0; }
+.loc-item { padding: 22px 0; border-bottom: 1px solid var(--border-light); display: flex; gap: 20px; align-items: flex-start; transition: padding-left 0.2s; }
+.loc-item:hover { padding-left: 6px; }
+.loc-icon { color: var(--gold); font-size: 18px; margin-top: 2px; flex-shrink: 0; width: 22px; }
+.loc-label { font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+.loc-value { font-size: 14.5px; color: var(--dark); line-height: 1.65; }
+.loc-value a { color: var(--gold); text-decoration: none; }
+
+/* ── CTA STRIP ── */
+.cta-strip {
+  background: linear-gradient(135deg, var(--dark) 0%, #2a2016 50%, #1e180c 100%);
+  padding: 80px 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.cta-strip::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(196,154,60,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-label { font-size: 9.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; font-weight: 500; }
+.cta-text { font-family: var(--serif); font-size: clamp(28px, 3.5vw, 40px); font-weight: 400; color: #fff; line-height: 1.2; }
+.cta-text em { font-style: italic; color: var(--gold-light); }
+.cta-right { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; flex-shrink: 0; }
+.cta-phone { color: rgba(255,255,255,0.45); font-size: 12px; letter-spacing: 0.12em; }
+.btn-white {
+  background: var(--gold);
+  color: #fff;
+  text-decoration: none;
+  padding: 17px 44px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-family: var(--sans);
+  font-weight: 500;
+  transition: all 0.25s;
+  white-space: nowrap;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 24px rgba(196,154,60,0.35);
+}
+.btn-white:hover { background: #fff; color: var(--dark); }
+
+/* ── FOOTER ── */
+footer { background: var(--dark); padding: 88px 52px 0; border-top: 1px solid rgba(196,154,60,0.15); }
+.footer-grid { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.3fr; gap: 56px; max-width: 1200px; margin: 0 auto; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.footer-brand-name { font-family: var(--serif); font-size: 26px; font-weight: 400; color: #fff; margin-bottom: 16px; }
+.footer-brand-name span { color: var(--gold); font-style: italic; }
+.footer-brand-desc { font-size: 13px; color: rgba(255,255,255,0.38); line-height: 1.95; margin-bottom: 28px; }
+.footer-social { display: flex; gap: 10px; }
+.social-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.2s;
+  border-radius: var(--radius);
+}
+.social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(196,154,60,0.08); }
+.footer-col-title { font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 26px; font-weight: 500; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+.footer-links a { color: rgba(255,255,255,0.42); text-decoration: none; font-size: 13.5px; transition: color 0.2s; letter-spacing: 0.03em; }
+.footer-links a:hover { color: rgba(255,255,255,0.88); padding-left: 4px; }
+.footer-newsletter input {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 13px 16px;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 13px;
+  outline: none;
+  margin-bottom: 10px;
+  border-radius: var(--radius);
+  transition: border-color 0.2s;
+}
+.footer-newsletter input:focus { border-color: var(--gold); }
+.footer-newsletter input::placeholder { color: rgba(255,255,255,0.28); }
+.footer-newsletter button {
+  width: 100%;
+  background: var(--gold);
+  border: none;
+  padding: 13px;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+.footer-newsletter button:hover { background: var(--gold-light); }
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 26px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.06em;
+}
+.footer-bottom a { color: inherit; text-decoration: none; transition: color 0.2s; }
+.footer-bottom a:hover { color: rgba(255,255,255,0.5); }
+
+/* ── FAB ── */
+.fab-whatsapp {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 54px;
+  height: 54px;
+  background: #25D366;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  text-decoration: none;
+  z-index: 200;
+  box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.fab-whatsapp:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.5); }
+
+/* ── LIGHTBOX ── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(18,14,8,0.96);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 90vw; max-height: 88vh; object-fit: contain; border-radius: var(--radius); }
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  color: rgba(255,255,255,0.55);
+  font-size: 34px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.lightbox-close:hover { color: var(--gold); }
+.lightbox-prev, .lightbox-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  transition: all 0.2s;
+}
+.lightbox-prev { left: 24px; }
+.lightbox-next { right: 24px; }
+.lightbox-prev:hover, .lightbox-next:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+.lightbox-counter {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+}
+
+/* link btn */
+.btn-link {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(196,154,60,0.38);
+  padding-bottom: 3px;
+  transition: border-color 0.2s, color 0.2s;
+  font-weight: 500;
+}
+.btn-link:hover { border-color: var(--gold); color: var(--charcoal); }
+
+/* ── MOBILE ── */
+@media (max-width: 960px) {
+  .topbar { display: none; }
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .section { padding: 64px 24px; }
+  .dining-section { padding: 64px 24px; }
+  .gallery-section { padding: 64px 24px; }
+  .testimonials-section { padding: 64px 24px; }
+  .location-section { padding: 64px 24px; }
+  .about-grid, .dining-grid, .location-grid, .footer-grid { grid-template-columns: 1fr; }
+  .rooms-grid { grid-template-columns: 1fr 1fr; gap: 3px; }
+  .booking-strip { flex-direction: column; padding: 24px; gap: 20px; }
+  .booking-field { padding: 0; border: none; }
+  .booking-submit { padding: 0; }
+  .booking-submit button { width: 100%; }
+  .gallery-grid { grid-template-rows: 180px 180px; }
+  .gallery-grid2, .gallery-grid3, .gallery-grid4 { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .g6,.g7,.g8,.g9,.g10,.g11,.g12,.g13,.g14,.g15 { grid-column: auto; }
+  .gallery-grid2 .gallery-cell, .gallery-grid3 .gallery-cell, .gallery-grid4 .gallery-cell { min-height: 160px; }
+  .cta-strip { flex-direction: column; gap: 28px; text-align: center; padding: 56px 24px; }
+  .cta-right { align-items: center; }
+  .hero-actions { flex-direction: column; }
+  .experience-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-images { height: 420px; }
+  .dining-tag { top: -12px; right: -12px; width: 86px; height: 86px; }
+  .hero-indicators { display: none; }
+  .hero-scroll { display: none; }
+  .stats-bar { flex-wrap: wrap; padding: 32px 24px; }
+  .stat-item { min-width: 45%; border-right: none; margin-bottom: 16px; }
+  .rooms-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+  .gallery-header { flex-direction: column; gap: 12px; align-items: flex-start; }
+  nav { padding: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div>Gh-8 Lotus Villa Rd, Jagatpura, Jaipur, Rajasthan 302025</div>
+  <div class="topbar-right">
+    <a href="tel:+917378000505">📞 +91 73780 00505</a>
+    <span class="topbar-divider">|</span>
+    <a href="mailto:hotelgrandlotusinn5@gmail.com">✉ hotelgrandlotusinn5@gmail.com</a>
+  </div>
+</div>
+
+<!-- Navigation -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <svg class="nav-logo-lotus" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 24C14 24 6 17 6 11C6 7.7 9.1 5 14 5C18.9 5 22 7.7 22 11C22 17 14 24 14 24Z" fill="none" stroke="#C49A3C" stroke-width="1.2"/>
+      <path d="M14 5C14 5 10 8 10 12" stroke="#C49A3C" stroke-width="1" stroke-linecap="round"/>
+      <path d="M14 5C14 5 18 8 18 12" stroke="#C49A3C" stroke-width="1" stroke-linecap="round"/>
+      <circle cx="14" cy="14" r="2" fill="#C49A3C"/>
+    </svg>
+    Grand <span>Lotus</span> Inn
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#dining">Dining</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#contact" class="nav-book">Reserve</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('https://hotelgrandlotusinn.in/img/gallery/g1.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('https://hotelgrandlotusinn.in/img/gallery/g5.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('https://hotelgrandlotusinn.in/img/gallery/g9.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('https://hotelgrandlotusinn.in/img/gallery/g11.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('https://hotelgrandlotusinn.in/img/gallery/g14.jpg')"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Welcome to Jaipur — Pink City</p>
+    <h1 class="hero-title">Where Heritage<br>Meets <em>Elegance</em></h1>
+    <p class="hero-subtitle">A sanctuary of refined comfort in the heart of Rajasthan</p>
+    <div class="hero-actions">
+      <a href="#rooms" class="btn-primary">Explore Rooms</a>
+      <a href="#about" class="btn-ghost">Discover More</a>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+  <div class="hero-indicators" id="heroIndicators"></div>
+</section>
+
+<!-- Booking Strip -->
+<div class="booking-strip">
+  <div class="booking-field">
+    <label>Check-in</label>
+    <input type="date" id="checkin">
+  </div>
+  <div class="booking-field">
+    <label>Check-out</label>
+    <input type="date" id="checkout">
+  </div>
+  <div class="booking-field">
+    <label>Guests</label>
+    <select>
+      <option>1 Adult</option>
+      <option>2 Adults</option>
+      <option>2 Adults, 1 Child</option>
+      <option>2 Adults, 2 Children</option>
+    </select>
+  </div>
+  <div class="booking-field">
+    <label>Room Type</label>
+    <select>
+      <option>Any Room</option>
+      <option>Semi Deluxe</option>
+      <option>Deluxe Room</option>
+      <option>Deluxe King</option>
+      <option>King Room</option>
+    </select>
+  </div>
+  <div class="booking-submit">
+    <button onclick="alert('Booking enquiry received!\nWe will contact you shortly at +91 73780 00505')">Check Availability</button>
+  </div>
+</div>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">6<small style="font-size:22px">km</small></div>
+    <div class="stat-label">from Airport</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4<small style="font-size:22px">★</small></div>
+    <div class="stat-label">Star Property</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24<small style="font-size:22px">/7</small></div>
+    <div class="stat-label">Concierge Service</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100<small style="font-size:22px">%</small></div>
+    <div class="stat-label">Guest Satisfaction</div>
+  </div>
+</div>
+
+<!-- About -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-images">
+      <img class="about-img-main" src="https://hotelgrandlotusinn.in/img/gallery/g3.jpg" alt="Hotel exterior" loading="lazy" onerror="this.style.background='#e8e0d0';this.removeAttribute('src')">
+      <img class="about-img-accent" src="https://hotelgrandlotusinn.in/img/gallery/g7.jpg" alt="Room interior" loading="lazy" onerror="this.style.background='#c8b898';this.removeAttribute('src')">
+      <div class="about-badge">
+        <div class="about-badge-num">6</div>
+        <div class="about-badge-text">km from<br>Airport</div>
+      </div>
+    </div>
+    <div>
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">A Grand Retreat<br>in the <em>Pink City</em></h2>
+      <div class="divider-gold"></div>
+      <p class="section-body">Situated in Jaipur, Hotel Grand Lotus Inn offers an exceptional blend of warm Rajasthani hospitality and modern comforts. Just 6 km from Jaipur International Airport, our property features air-conditioned accommodations, a lush garden, a full-service restaurant, and a welcoming bar — nestled in the vibrant Jagatpura neighbourhood.</p>
+      <p class="section-body" style="margin-top: 20px;">Within easy reach of Birla Mandir, Govind Dev Ji Temple, and the iconic Hawa Mahal, we are the perfect gateway to the royal heritage of Rajasthan.</p>
+      <div class="about-cert">
+        <span class="cert-icon">🏅</span>
+        <div class="cert-text">
+          <strong>Rajasthan Tourism Approved</strong>
+          Recognised · TripAdvisor Rated by Guests
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Rooms -->
+<section class="section rooms-section" id="rooms">
+  <div class="rooms-header">
+    <div>
+      <p class="section-label">Accommodation</p>
+      <h2 class="section-title">Our <em>Rooms</em> &amp; Suites</h2>
+    </div>
+    <a href="#contact" class="btn-link">View All Rooms →</a>
+  </div>
+  <div class="rooms-grid">
+    <div class="room-card">
+      <img class="room-card-img" src="https://hotelgrandlotusinn.in/img/gallery/g2.jpg" alt="Semi Deluxe Room" loading="lazy" onerror="this.src='https://hotelgrandlotusinn.in/img/slider.jpg'">
+      <div class="room-card-overlay">
+        <p class="room-tag">Economy</p>
+        <h3 class="room-name">Semi Deluxe<br>Room</h3>
+        <p class="room-price">from <strong>₹1,000</strong> / night</p>
+        <a href="#contact" class="room-book">Reserve Now →</a>
+      </div>
+    </div>
+    <div class="room-card">
+      <img class="room-card-img" src="https://hotelgrandlotusinn.in/img/gallery/g4.jpg" alt="Deluxe Room" loading="lazy" onerror="this.src='https://hotelgrandlotusinn.in/img/slider2.jpg'">
+      <div class="room-card-overlay">
+        <p class="room-tag">Popular</p>
+        <h3 class="room-name">Deluxe<br>Room</h3>
+        <p class="room-price">from <strong>₹1,499</strong> / night</p>
+        <a href="#contact" class="room-book">Reserve Now →</a>
+      </div>
+    </div>
+    <div class="room-card">
+      <img class="room-card-img" src="https://hotelgrandlotusinn.in/img/gallery/g8.jpg" alt="Deluxe King Room" loading="lazy" onerror="this.src='https://hotelgrandlotusinn.in/img/slider3.jpg'">
+      <div class="room-card-overlay">
+        <p class="room-tag">Premium</p>
+        <h3 class="room-name">Deluxe<br>King Room</h3>
+        <p class="room-price">from <strong>₹1,499</strong> / night</p>
+        <a href="#contact" class="room-book">Reserve Now →</a>
+      </div>
+    </div>
+    <div class="room-card">
+      <img class="room-card-img" src="https://hotelgrandlotusinn.in/img/gallery/g10.jpg" alt="King Room" loading="lazy" onerror="this.src='https://hotelgrandlotusinn.in/img/slider4.jpg'">
+      <div class="room-card-overlay">
+        <p class="room-tag">Superior</p>
+        <h3 class="room-name">King<br>Room</h3>
+        <p class="room-price">from <strong>₹1,999</strong> / night</p>
+        <a href="#contact" class="room-book">Reserve Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Facilities -->
+<section class="section" id="facilities">
+  <div class="experience-grid">
+    <div>
+      <p class="section-label">Facilities</p>
+      <h2 class="section-title">An <em>Exceptional</em><br>Experience</h2>
+      <div class="divider-gold"></div>
+      <div class="amenities-list">
+        <div class="amenity-item">
+          <div class="amenity-icon">⚡</div>
+          <div>
+            <div class="amenity-name">Free Wi-Fi</div>
+            <div class="amenity-desc">High-speed wireless internet throughout all rooms and public areas.</div>
+          </div>
+        </div>
+        <div class="amenity-item">
+          <div class="amenity-icon">🍷</div>
+          <div>
+            <div class="amenity-name">Bar &amp; Lounge</div>
+            <div class="amenity-desc">Curated selection of wines, spirits and signature cocktails.</div>
+          </div>
+        </div>
+        <div class="amenity-item">
+          <div class="amenity-icon">☕</div>
+          <div>
+            <div class="amenity-name">In-Room Coffee</div>
+            <div class="amenity-desc">Premium coffee makers in every room for a perfect morning ritual.</div>
+          </div>
+        </div>
+        <div class="amenity-item">
+          <div class="amenity-icon">📺</div>
+          <div>
+            <div class="amenity-name">HD Television</div>
+            <div class="amenity-desc">Flat-screen HD TVs with premium channels in all accommodations.</div>
+          </div>
+        </div>
+        <div class="amenity-item">
+          <div class="amenity-icon">🌿</div>
+          <div>
+            <div class="amenity-name">Garden Terrace</div>
+            <div class="amenity-desc">A tranquil garden space for relaxation and outdoor gatherings.</div>
+          </div>
+        </div>
+        <div class="amenity-item">
+          <div class="amenity-icon">🍽</div>
+          <div>
+            <div class="amenity-name">Fine Restaurant</div>
+            <div class="amenity-desc">Multi-cuisine dining with Indian, Continental and Chinese specialties.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="experience-visual">
+      <img class="exp-main-img" src="https://hotelgrandlotusinn.in/img/gallery/g5.jpg" alt="Facilities" loading="lazy" onerror="this.src='https://hotelgrandlotusinn.in/img/slider5.jpg'">
+      <div class="exp-sub-grid">
+        <img class="exp-sub-img" src="https://hotelgrandlotusinn.in/img/gallery/g12.jpg" alt="Room" loading="lazy" onerror="this.src='https://hotelgrandlotusinn.in/img/slider2.jpg'">
+        <img class="exp-sub-img" src="https://hotelgrandlotusinn.in/img/gallery/g13.jpg" alt="Dining" loading="lazy" onerror="this.src='https://hotelgrandlotusinn.in/img/slider3.jpg'">
+      </div>
+      <div class="exp-quote">
+        <blockquote>"Warm hospitality, modern comforts, and the spirit of Jaipur — all under one roof."</blockquote>
+        <cite>Hotel Grand Lotus Inn</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dining -->
+<section class="dining-section" id="dining">
+  <div class="dining-grid">
+    <div class="dining-text">
+      <p class="section-label">Culinary Experience</p>
+      <h2 class="section-title">Merriage Garden<br><em>Restaurant</em></h2>
+      <div class="divider-gold"></div>
+      <p class="section-body">A magnificent open-air dining experience with authentic Indian, Continental and Chinese cuisines. Our chefs craft each dish with locally-sourced ingredients, served against a backdrop of Jaipur's glittering evening sky. Paired with signature mocktails and a curated wine list, every meal becomes a celebration.</p>
+      <div class="dining-hours">
+        <div class="dining-hours-title">Opening Hours</div>
+        <div class="dining-hour-row"><span>Breakfast</span><span>7:00 – 10:30</span></div>
+        <div class="dining-hour-row"><span>Lunch</span><span>12:00 – 15:00</span></div>
+        <div class="dining-hour-row"><span>Evening Dining</span><span>19:00 – 23:30</span></div>
+        <div class="dining-hour-row"><span>Bar &amp; Lounge</span><span>12:00 – 23:30</span></div>
+      </div>
+      <a href="#contact" class="btn-primary" style="display:inline-block;margin-top:36px;text-decoration:none;">Reserve a Table</a>
+    </div>
+    <div class="dining-img-stack">
+      <div class="dining-tag">
+        <div class="dining-tag-main">Open Air</div>
+        <div class="dining-tag-sub">Dining</div>
+      </div>
+      <img class="dining-img-main" src="https://hotelgrandlotusinn.in/img/gallery/g6.jpg" alt="Restaurant" loading="lazy" onerror="this.src='https://hotelgrandlotusinn.in/img/slider.jpg'">
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header">
+    <div>
+      <p class="section-label">Gallery</p>
+      <h2 class="section-title">Life at <em>Grand Lotus</em></h2>
+    </div>
+    <a href="https://hotelgrandlotusinn.in/gallery.html" target="_blank" class="btn-link">View Full Gallery →</a>
+  </div>
+
+  <!-- Row 1 — 5 images -->
+  <div class="gallery-grid">
+    <div class="g1 gallery-cell"><img class="gallery-img" src="https://hotelgrandlotusinn.in/img/gallery/g1.jpg" alt="Gallery 1" loading="lazy" onclick="openLightbox(0)"><div class="gallery-overlay" onclick="openLightbox(0)"><div class="gallery-zoom">⊕</div></div></div>
+    <div class="g2 gallery-cell"><img class="gallery-img" src="https://hotelgrandlotusinn.in/img/gallery/g2.jpg" alt="Gallery 2" loading="lazy" onclick="openLightbox(1)"><div class="gallery-overlay" onclick="openLightbox(1)"><div class="gallery-zoom">⊕</div></div></div>
+    <div class="g3 gallery-cell"><img class="gallery-img" src="https://hotelgrandlotusinn.in/img/gallery/g3.jpg" alt="Gallery 3" loading="lazy" onclick="openLightbox(2)"><div class="gallery-overlay" onclick="openLightbox(2)"><div class="gallery-zoom">⊕</div></div></div>
+    <div class="g4 gallery-cell"><img class="gallery-img" src="https://hotelgrandlotusinn.in/img/gallery/g4.jpg" alt="Gallery 4" loading="lazy" onclick="openLightbox(3)"><div class="gallery-overlay" onclick="openLightbox(3)"><div class="gallery-zoom">⊕</div></div></div>
+    <div class="g5 gallery-cell"><img class="gallery-img" src="https://hotelgrandlotusinn.in/img/gallery/g5.jpg" alt="Gallery 5" loading="lazy" onclick="openLightbox(4)"><div class="gallery-overlay" onclick="openLightbox(4)"><div class="gallery-zoom">⊕</div></div></div>
+  </div>
+
+  <!-- Row 2 — 4 equal -->
+  <div class="gallery-grid2">
+    <div class="g6 gallery-cell"><img class="gallery-img" src="https://hotelgrandlotusinn.in/img/gallery/g6.jpg" alt="Gallery 6" loading="lazy" onclick="openLightbox(5)"><div class="gallery-overlay" onclick="openLightbox(5)"><div class="gallery-zoom">⊕</div></div></div>
+    <div class="g7 gallery-cell"><img class="gallery-img" src="https://hotelgrandlotusinn.in/img/gallery/g7.jpg" alt="Gallery 7" loading="lazy" onclick="openLightbox(6)"><div class="gallery-overlay" onclick="openLightbox(6)"><div class="gallery-zoom">⊕</div></div></div>
+    <div class="g8 gallery-cell"><img class="gallery-img" src="https://hotelgrandlotusinn.in/img/gallery/g8.jpg" alt="Gallery 8" loading="lazy" onclick="openLightbox(7)"><div class="gallery-overlay" onclick="openLightbox(7)"><div class="gallery-zoom">⊕</div></div></div>
+    <div class="g9 gallery-cell"><img class="gallery-img" src="https://hotelgrandlotusinn.in/img/gallery/g9.jpg" alt="Gallery 9" loading="lazy" onclick="openLightbox(8)"><div class="gallery-overlay" onclick="openLightbox(8)"><div class="gallery-zoom">⊕</div></div></div>
+  </div>
+
+  <!-- Row 3 — 3 equal wide -->
+  <div class="gallery-grid3">
+    <div class="g10 gallery-cell"><img class="gallery-img" src="https://hotelgrandlotusinn.in/img/gallery/g10.jpg" alt="Gallery 10" loading="lazy" onclick="openLightbox(9)"><div class="gallery-overlay" onclick="openLightbox(9)"><div class="gallery-zoom">⊕</div></div></div>
+    <div class="g11 gallery-cell"><img class="gallery-img" src="https://hotelgrandlotusinn.in/img/gallery/g11.jpg" alt="Gallery 11" loading="lazy" onclick="openLightbox(10)"><div class="gallery-overlay" onclick="openLightbox(10)"><div class="gallery-zoom">⊕</div></div></div>
+    <div class="g12 gallery-cell"><img class="gallery-img" src="https://hotelgrandlotusinn.in/img/gallery/g12.jpg" alt="Gallery 12" loading="lazy" onclick="openLightbox(11)"><div class="gallery-overlay" onclick="openLightbox(11)"><div class="gallery-zoom">⊕</div></div></div>
+  </div>
+
+  <!-- Row 4 — 3 equal -->
+  <div class="gallery-grid4">
+    <div class="g13 gallery-cell"><img class="gallery-img" src="https://hotelgrandlotusinn.in/img/gallery/g13.jpg" alt="Gallery 13" loading="lazy" onclick="openLightbox(12)"><div class="gallery-overlay" onclick="openLightbox(12)"><div class="gallery-zoom">⊕</div></div></div>
+    <div class="g14 gallery-cell"><img class="gallery-img" src="https://hotelgrandlotusinn.in/img/gallery/g14.jpg" alt="Gallery 14" loading="lazy" onclick="openLightbox(13)"><div class="gallery-overlay" onclick="openLightbox(13)"><div class="gallery-zoom">⊕</div></div></div>
+    <div class="g15 gallery-cell"><img class="gallery-img" src="https://hotelgrandlotusinn.in/img/gallery/g15.jpg" alt="Gallery 15" loading="lazy" onclick="openLightbox(14)"><div class="gallery-overlay" onclick="openLightbox(14)"><div class="gallery-zoom">⊕</div></div></div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section">
+  <p class="section-label" style="text-align:center">Guest Reviews</p>
+  <h2 class="section-title" style="text-align:center;font-size:clamp(32px,4vw,50px);max-width:520px;margin:0 auto 64px;">What Our <em>Guests</em> Say</h2>
+  <div class="testimonials-inner">
+    <div class="testimonials-slider">
+      <div class="testimonial-slide active">
+        <div class="testimonial-quote-icon">"</div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">A truly delightful stay. The rooms were spotlessly clean, the staff attentive and warm, and the location perfect for exploring Jaipur. We will certainly return.</p>
+        <p class="testimonial-author">Priya Sharma — Mumbai</p>
+      </div>
+      <div class="testimonial-slide">
+        <div class="testimonial-quote-icon">"</div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">The open-air restaurant is a gem — wonderful food under a canopy of stars. Hotel Grand Lotus Inn made our anniversary trip truly memorable.</p>
+        <p class="testimonial-author">Rahul &amp; Anita Verma — Delhi</p>
+      </div>
+      <div class="testimonial-slide">
+        <div class="testimonial-quote-icon">"</div>
+        <div class="testimonial-stars">★★★★☆</div>
+        <p class="testimonial-text">Excellent value for money. Comfortable rooms, friendly service and just minutes from the airport. A convenient and comfortable base for our Rajasthan journey.</p>
+        <p class="testimonial-author">James Thornton — United Kingdom</p>
+      </div>
+    </div>
+    <div class="testimonial-dots">
+      <div class="testimonial-dot active" onclick="goToTestimonial(0)"></div>
+      <div class="testimonial-dot" onclick="goToTestimonial(1)"></div>
+      <div class="testimonial-dot" onclick="goToTestimonial(2)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Location -->
+<section class="location-section" id="location">
+  <div class="location-grid">
+    <div>
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">Perfectly <em>Located</em><br>in Jaipur</h2>
+      <div class="divider-gold"></div>
+      <div class="location-details">
+        <div class="loc-item">
+          <div class="loc-icon">📍</div>
+          <div>
+            <div class="loc-label">Address</div>
+            <div class="loc-value">Gh-8, Lotus Villa Rd, opposite South Court,<br>Jagatpura, Jaipur, Rajasthan 302025</div>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon">✈️</div>
+          <div>
+            <div class="loc-label">Airport Distance</div>
+            <div class="loc-value">6 km from Jaipur International Airport</div>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon">🏛️</div>
+          <div>
+            <div class="loc-label">Nearby Attractions</div>
+            <div class="loc-value">Birla Mandir (11 km) · Hawa Mahal (14 km)<br>Govind Dev Ji Temple (11 km)</div>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon">📞</div>
+          <div>
+            <div class="loc-label">Contact</div>
+            <div class="loc-value"><a href="tel:+917378000505">+91 73780 00505</a><br><a href="mailto:hotelgrandlotusinn5@gmail.com">hotelgrandlotusinn5@gmail.com</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="location-map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.038948453944!2d75.8681!3d26.8382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDUwJzE3LjUiTiA3NcKwNTInMDUuMiJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Strip -->
+<div class="cta-strip" id="contact">
+  <div>
+    <div class="cta-label">Ready to Experience Jaipur?</div>
+    <div class="cta-text">Book an <em>Unforgettable</em> Stay<br>at Grand Lotus Inn</div>
+  </div>
+  <div class="cta-right">
+    <div class="cta-phone">+91 73780 00505</div>
+    <a href="tel:+917378000505" class="btn-white">Call to Reserve</a>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Grand <span>Lotus</span> Inn</div>
+      <p class="footer-brand-desc">A Rajasthan Tourism approved hotel offering refined accommodation, fine dining, and warm hospitality in the heart of Jaipur, just 6 km from the international airport.</p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/HotelGrandLotusInn" class="social-btn" target="_blank" title="Facebook">f</a>
+        <a href="https://www.instagram.com/glotusinn/" class="social-btn" target="_blank" title="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/channel/UCBGODcLqVe6Ed3KyhW88j6w/" class="social-btn" target="_blank" title="YouTube">▶</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigation</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#rooms">Accommodation</a></li>
+        <li><a href="#dining">Dining</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#location">Location</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Meeting &amp; Events</a></li>
+        <li><a href="#">Special Offers</a></li>
+        <li><a href="#">Facilities</a></li>
+        <li><a href="#">Airport Transfer</a></li>
+        <li><a href="#">Room Service</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Newsletter</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.38);margin-bottom:16px;line-height:1.8;">Subscribe for exclusive offers and updates from Hotel Grand Lotus Inn.</p>
+      <div class="footer-newsletter">
+        <input type="email" placeholder="Your email address">
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Hotel Grand Lotus Inn. All rights reserved.</span>
+    <div style="display:flex;gap:24px;">
+      <a href="https://hotelgrandlotusinn.in/terms-and-condition.html">Terms &amp; Conditions</a>
+      <a href="https://hotelgrandlotusinn.in/privacy-policy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://api.whatsapp.com/send?phone=917578000505&text=Hello, I am interested in Hotel Grand Lotus Inn" class="fab-whatsapp" target="_blank" title="Chat on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="handleLightboxClick(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <button class="lightbox-prev" onclick="lightboxNav(-1);event.stopPropagation()">‹</button>
+  <img id="lightbox-img" src="" alt="">
+  <button class="lightbox-next" onclick="lightboxNav(1);event.stopPropagation()">›</button>
+  <div class="lightbox-counter" id="lightbox-counter"></div>
+</div>
+
+<script>
+  // All 15 gallery images
+  const galleryImages = [
+    'https://hotelgrandlotusinn.in/img/gallery/g1.jpg',
+    'https://hotelgrandlotusinn.in/img/gallery/g2.jpg',
+    'https://hotelgrandlotusinn.in/img/gallery/g3.jpg',
+    'https://hotelgrandlotusinn.in/img/gallery/g4.jpg',
+    'https://hotelgrandlotusinn.in/img/gallery/g5.jpg',
+    'https://hotelgrandlotusinn.in/img/gallery/g6.jpg',
+    'https://hotelgrandlotusinn.in/img/gallery/g7.jpg',
+    'https://hotelgrandlotusinn.in/img/gallery/g8.jpg',
+    'https://hotelgrandlotusinn.in/img/gallery/g9.jpg',
+    'https://hotelgrandlotusinn.in/img/gallery/g10.jpg',
+    'https://hotelgrandlotusinn.in/img/gallery/g11.jpg',
+    'https://hotelgrandlotusinn.in/img/gallery/g12.jpg',
+    'https://hotelgrandlotusinn.in/img/gallery/g13.jpg',
+    'https://hotelgrandlotusinn.in/img/gallery/g14.jpg',
+    'https://hotelgrandlotusinn.in/img/gallery/g15.jpg',
+  ];
+  let lightboxIndex = 0;
+
+  function openLightbox(idx) {
+    lightboxIndex = idx;
+    document.getElementById('lightbox-img').src = galleryImages[idx];
+    document.getElementById('lightbox-counter').textContent = (idx + 1) + ' / ' + galleryImages.length;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function lightboxNav(dir) {
+    lightboxIndex = (lightboxIndex + dir + galleryImages.length) % galleryImages.length;
+    document.getElementById('lightbox-img').src = galleryImages[lightboxIndex];
+    document.getElementById('lightbox-counter').textContent = (lightboxIndex + 1) + ' / ' + galleryImages.length;
+  }
+  function handleLightboxClick(e) {
+    if (e.target === document.getElementById('lightbox')) closeLightbox();
+  }
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowLeft') lightboxNav(-1);
+    if (e.key === 'ArrowRight') lightboxNav(1);
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  // Hero slider with indicators
+  const slides = document.querySelectorAll('.hero-slide');
+  const indicatorsContainer = document.getElementById('heroIndicators');
+  let current = 0;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'hero-indicator' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide(i);
+    indicatorsContainer.appendChild(dot);
+  });
+
+  function goToSlide(idx) {
+    slides[current].classList.remove('active');
+    document.querySelectorAll('.hero-indicator')[current].classList.remove('active');
+    current = idx;
+    slides[current].classList.add('active');
+    document.querySelectorAll('.hero-indicator')[current].classList.add('active');
+  }
+  setInterval(() => goToSlide((current + 1) % slides.length), 5500);
+
+  // Set default dates
+  const today = new Date();
+  const tomorrow = new Date(today);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  document.getElementById('checkin').valueAsDate = today;
+  document.getElementById('checkout').valueAsDate = tomorrow;
+
+  // Testimonials
+  let tCurrent = 0;
+  function goToTestimonial(i) {
+    document.querySelectorAll('.testimonial-slide').forEach((s, idx) => s.classList.toggle('active', idx === i));
+    document.querySelectorAll('.testimonial-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+    tCurrent = i;
+  }
+  setInterval(() => goToTestimonial((tCurrent + 1) % 3), 6500);
+
+  // Nav scroll shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll-reveal animation
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.room-card, .amenity-item, .loc-item, .stat-item, .about-cert').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(22px)';
+    el.style.transition = 'opacity 0.65s ease, transform 0.65s ease';
+    revealObserver.observe(el);
+  });
+</script>
+</body>
+</html>
